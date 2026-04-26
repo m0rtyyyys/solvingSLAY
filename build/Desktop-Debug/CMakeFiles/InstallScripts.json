@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/slay/develope/cpp/qt/slayGauss_MPI/build/Desktop-Debug/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
