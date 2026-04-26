@@ -1,0 +1,11 @@
+build*/
+debug/
+release/
+*.o
+*.obj
+Makefile*
+
+*.user
+*.stash
+
+.DS_Store
