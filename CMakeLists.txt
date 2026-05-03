@@ -1,10 +1,20 @@
 cmake_minimum_required(VERSION 3.15)
 
 # Имя проекта, версия и язык
-project(MyProject 
+project(slayGauss_MPI 
     VERSION 1.0.0 
     LANGUAGES CXX
 )
+
+include(FetchContent)
+
+FetchContent_Declare(
+  eigen
+  GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
+  GIT_TAG 5.0.1 # Или укажите 'master' для самой свежей версии
+)
+
+FetchContent_MakeAvailable(eigen)
 
 # Настройки стандарта C++
 set(CMAKE_CXX_STANDARD 17)
