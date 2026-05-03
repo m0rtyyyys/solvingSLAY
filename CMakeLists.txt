@@ -1,19 +1,27 @@
-cmake_minimum_required(VERSION 3.10.0)
-project(zhopa VERSION 0.1.0 LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.15)
 
-include(FetchContent)
-
-FetchContent_Declare(
-    eigen
-    URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+# Имя проекта, версия и язык
+project(MyProject 
+    VERSION 1.0.0 
+    LANGUAGES CXX
 )
 
-set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
-set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
-set(EIGEN_BUILD_PKGCONFIG OFF CACHE BOOL "" FORCE)
+# Настройки стандарта C++
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-FetchContent_MakeAvailable(eigen)
+# Рекомендуется выводить исполняемые файлы в отдельную папку
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-add_executable(zhopa main.cpp)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-target_link_libraries(zhopa PUBLIC Eigen3::Eigen)
+# Добавляем подпапки
+add_subdirectory(src)
+
+# Опционально: тесты
+option(BUILD_TESTING "Build tests" ON)
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
